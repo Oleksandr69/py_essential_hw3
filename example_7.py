@@ -58,18 +58,25 @@ class Cone(Shape):
     
 class Paraboloid(Shape):
     def draw(self):
-        color_blue = 0
-        color_red = 255
-        for i in range(4, 500, 10): 
-            y_1 = 605 - i
-            y_2 = 665 - i
-            x_1 = 365 - ( 100 * i + 50) ** 0.5
-            x_2 = 365 + ( 100 * i + 50) ** 0.5
-            self.draw1.ellipse((x_1, y_1, x_2, y_2), outline="black", fill=(color_red, 203, color_blue))
-            color_blue += i % 4
-            color_red -= i // 4
-            print(i)
+        for i in range(0, 255, 1): 
+            y_1 = 665 - (i ** 2) / 150
+            y_2 = (665 + (i * 1.5) / 10) - (i ** 2) / 150
+            x_1 = 365 - i 
+            x_2 = 365 + i
+            color_blue = 0
+            color_green = 255 - i
+            color_red = 0
+            if i == 254:
+                self.draw1.ellipse((x_1, y_1, x_2, y_2), outline="black", fill="grey")
+            elif not (i % 15):
+                self.draw1.ellipse((x_1, y_1, x_2, y_2), outline="black", fill=(color_red, color_green, color_blue))
+            else:
+                self.draw1.ellipse((x_1, y_1, x_2, y_2), fill=(color_red, color_green, color_blue))
+            # print(i, x_1, x_2)
+            # print(color_blue)
 
+
+# https://realpython.com/python-magic-methods/
 
     # def erase(self):
     #     self.draw1.polygon([(400, 100), (350, 200), (450, 200)], fill=self.back_color)
